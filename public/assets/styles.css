@@ -7662,3 +7662,10 @@ body.is-writing .sidebar-action-group { display: none !important; }
   font-size: 12px;
   line-height: 1.55;
 }
+
+/* Public notes have their own entrance. No private navigation behind the sign-in dialog. */
+.mac-sidebar-card[hidden], .note-open p[hidden], body.is-visitor-mode .mac-sidebar,
+body:has(.site-lock.is-visible) .mac-app-shell { display: none !important; }
+body.is-visitor-mode .mac-app-shell { grid-template-columns: minmax(0,1fr) !important; }
+body.is-visitor-mode .mac-main { grid-column: 1 / -1; width: 100%; min-width: 0; margin-left: 0; }
+body.is-visitor-mode .visitor-mode-indicator { flex-wrap: wrap; }

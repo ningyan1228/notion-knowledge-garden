@@ -821,7 +821,10 @@ function updateCurrentUserLabel() {
   // Keep the visitor presentation in sync for that path as well.
   exitVisitorModeForOwner();
   if (!elements.currentUserLabel) return;
-  elements.currentUserLabel.textContent = currentUser?.name || currentUser?.username || "未登录";
+  const signedIn = Boolean(authToken && !isVisitorMode);
+  const card = elements.currentUserLabel.closest(".mac-sidebar-card");
+  if (card) card.hidden = !signedIn;
+  elements.currentUserLabel.textContent = signedIn ? currentUser?.name || currentUser?.username || "已登录" : "";
 }
 
 async function readJsonResponse(response) {
@@ -3858,7 +3861,11 @@ function createCard(note) {
   category.textContent = `${note.type || "笔记"} · ${note.category}`;
   date.textContent = formatDate(note.updated);
   title.textContent = note.title;
-  summary.textContent = note.summary || "这篇笔记还没有摘要。";
+  const compact = value => String(value || "").replace(/[\s\p{P}]/gu, "").toLowerCase();
+  const caption = String(note.summary || "").trim();
+  const duplicate = compact(caption) === compact(note.title);
+  summary.textContent = duplicate ? "" : caption;
+  summary.hidden = !summary.textContent;
   renderTags(tags, note.tags.slice(0, 4));
   button.addEventListener("click", () => openDetail(note));
   if (favoriteButton) {

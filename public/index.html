@@ -7,10 +7,10 @@
     <meta name="description" content="收集每天的灵感与知识碎片。记录思考，沉淀成长。" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href="assets/morning-dusk-logo-v2.png" />
-  <link rel="stylesheet" href="assets/styles.css?v=20260911-editor-preview-layout" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261220-visitor" />
     <script src="assets/config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-  <script defer src="assets/app.js?v=20260911-color-replace"></script>
+  <script defer src="assets/app.js?v=20261220-visitor"></script>
   </head>
   <body>
     <main class="page-shell">
@@ -53,10 +53,10 @@
               刷新页面
             </button>
           </div>
-          <div class="mac-sidebar-card">
+          <div class="mac-sidebar-card" hidden>
             <span class="account-avatar" aria-hidden="true">朝</span>
             <div class="account-copy">
-              <strong id="currentUserLabel">未登录</strong>
+              <strong id="currentUserLabel"></strong>
               <p><i aria-hidden="true"></i>已同步到 Notion</p>
             </div>
             <button class="mini-button" id="logoutButton" type="button" aria-label="退出登录">退出</button>
@@ -69,8 +69,8 @@
           <span id="pageSubtitle">探索你的知识连接</span>
         </div>
         <div class="visitor-mode-indicator" id="visitorModeIndicator" hidden>
-          <span>访客模式 · 仅展示公开笔记</span>
-          <button class="visitor-login-button" id="visitorLoginButton" type="button">登录</button>
+          <span>访客模式 · 仅公开笔记</span>
+          <button class="visitor-login-button" id="visitorLoginButton" type="button">独立登录</button>
           <a href="https://101921.xyz/knowledge/">返回个人博客</a>
         </div>
         <label class="global-search" aria-label="搜索全部笔记">
@@ -514,7 +514,7 @@
         </label>
         <button class="button primary" type="submit">进入网站</button>
         <button class="site-lock-visitor" id="visitorModeButton" type="button">暂不登录，浏览公开笔记</button>
-        <p class="site-lock-visitor-hint">访客只能查看你已公开的笔记，随时可以回来登录。</p>
+        <p class="site-lock-visitor-hint">知识库独立登录。访客仅可查看公开笔记。</p>
         <p class="site-lock-error" id="sitePasswordError" aria-live="polite"></p>
       </form>
     </aside>
